@@ -1,0 +1,39 @@
+# Space TV for Roku
+
+Native BrightScript and SceneGraph prototype for [Space TV](https://github.com/sighmon/SpaceX-TV). The Android TV banner is reused for launch artwork.
+
+The home grid combines videos from the [shared v5 cache](https://www.sighmon.com/spacex-tv/x-cache.json) with Starship films, flights and talks. No API token is required. SpaceX's upcoming launch tiles and mission timings supply the countdown separately. The app refreshes every five minutes while browsing.
+
+## Sideload from a Mac
+
+Run `make package` at the repository root. It creates and checks `dist/SpaceX-TV-Roku.zip` using zip and unzip. Keep the archive compressed.
+
+1. [Enroll as a developer](https://developer.roku.com/dev/docs/first-steps) and connect the Roku and Mac to the same local network.
+2. Press Home three times, Up twice, then Right, Left, Right, Left, Right. Enable the installer, record its URL, set a password and wait for the reboot.
+3. Open that URL on the Mac and sign in as `rokudev` with the device password. Upload and install the ZIP. This replaces any previously sideloaded development app.
+4. If available on your developer account, the [Roku Cloud Emulator](https://developer.roku.com/dev/docs/rce) also accepts this ZIP.
+
+See [Roku's installer guide](https://developer.roku.com/dev/docs/developer-setup). For testers outside your network, follow the [beta publishing guide](https://developer.roku.com/dev/docs/channel-publishing-guide) to upload a packaged build and issue a beta code.
+
+## First device test
+
+- Confirm thumbnails appear, the blue focus border moves across rows with the D-pad and the countdown ticks when a future launch is available.
+- Press OK on an X replay, an MP4 clip and a Starship film. Check picture, audio, pause, seek and Back. Back should restore focus to the same card.
+- During a webcast, check LIVE and compare playback latency to the source. An UPCOMING card should display a message until a stream is available.
+- Press * to refresh. Check recovery after a network interruption. Back from the grid exits.
+- For debugging, connect with `nc ROKU_IP 8085` before launching and record the model, Roku OS, card title and any errors.
+
+## Local checks
+
+With Node.js and npm installed, run these commands from the repository root.
+
+```sh
+npm install --no-save --no-package-lock --ignore-scripts brighterscript@0.73.10 brs@0.45.0
+PATH="$PWD/node_modules/.bin:$PATH" make check
+```
+
+The compiler and interpreter check the project and exercise feed parsing, deduplication, status expiry, fallback selection and launch timing. They do not exercise SceneGraph rendering or playback.
+
+## Prototype limits
+
+Broadcast availability follows the shared cache. An expired live flag loses its badge and the URL may still be stale. There is no direct X resolver. Starship videos try HLS first and retry MP4 on playback error when available. Galleries, collections, filters, personal tokens and YouTube handoff are outside this first build.

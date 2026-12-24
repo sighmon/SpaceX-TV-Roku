@@ -1,0 +1,15 @@
+<component name="HomeScene" extends="Scene">
+  <script type="text/brightscript" uri="pkg:/source/feed.brs"/>
+  <script type="text/brightscript" uri="pkg:/components/HomeScene.brs"/>
+  <children>
+    <Label text="SPACE TV" translation="[72,40]" font="font:LargeBoldSystemFont"/>
+    <Label id="clock" translation="[340,44]" width="868" horizAlign="right" color="0x73D9FFFF"/>
+    <Rectangle translation="[72,98]" width="1136" height="2" color="0x233344FF"/>
+    <MarkupGrid id="grid" translation="[72,122]" itemComponentName="Card" itemSize="[364,248]"
+      itemSpacing="[22,18]" numColumns="3" numRows="2" drawFocusFeedback="false"/>
+    <Label id="status" translation="[72,652]" width="1136" font="font:SmallSystemFont" color="0xB6C7DAFF"/>
+    <Timer id="tick" duration="1" repeat="true"/>
+    <Timer id="refresh" duration="300" repeat="true"/>
+    <Video id="player" width="1280" height="720" visible="false"/>
+  </children>
+</component>

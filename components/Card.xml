@@ -1,0 +1,15 @@
+<component name="Card" extends="Group">
+  <interface>
+    <field id="itemContent" type="node" onChange="renderCard"/>
+    <field id="focusPercent" type="float" onChange="highlight"/>
+  </interface>
+  <script type="text/brightscript" uri="pkg:/components/Card.brs"/>
+  <children>
+    <Rectangle id="frame" width="364" height="248" color="0x222C39FF"/>
+    <Rectangle translation="[4,4]" width="356" height="240" color="0x131C29FF"/>
+    <Poster id="art" translation="[4,4]" width="356" height="198" loadWidth="356" loadHeight="198" loadDisplayMode="scaleToZoom"/>
+    <Rectangle id="tag" translation="[14,14]" height="28" color="0x071220EE"/>
+    <Label id="badge" translation="[24,14]" height="28" vertAlign="center" font="font:SmallBoldSystemFont"/>
+    <Label id="title" translation="[14,202]" width="336" height="42" vertAlign="center" font="font:SmallSystemFont"/>
+  </children>
+</component>
