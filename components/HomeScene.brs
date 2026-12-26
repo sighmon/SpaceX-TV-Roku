@@ -7,6 +7,11 @@ sub init()
     m.player = m.top.findNode("player")
     m.grid.observeField("itemSelected", "selectVideo")
     m.player.observeField("state", "playerChanged")
+    m.hasJumpButtons = m.player.hasField("playbackActionButtons") and m.player.hasField("playbackActionButtonSelected")
+    if m.hasJumpButtons
+        m.player.observeField("duration", "updateJumps")
+        m.player.observeField("playbackActionButtonSelected", "jumpReplay")
+    end if
     m.top.setFocus(true)
     m.cards = []
     m.launch = invalid
@@ -62,6 +67,7 @@ end sub
 
 sub hints()
     m.status.text = "OK   Play video         *   Refresh         Back   Exit"
+    if m.hasJumpButtons then m.status.text += "         Pause long replays to jump"
 end sub
 
 sub selectVideo()
@@ -81,15 +87,40 @@ sub startVideo(url, isLive)
     item.url = url
     item.streamFormat = formatFor(url)
     item.live = isLive
+    m.isLive = isLive
+    m.jumpsEnabled = false
+    if m.hasJumpButtons then m.player.playbackActionButtons = []
     m.player.content = item
     m.player.visible = true
     m.player.setFocus(true)
     m.player.control = "play"
 end sub
 
+sub updateJumps()
+    if not m.hasJumpButtons or not m.player.visible or m.isLive then return
+    enabled = m.player.duration >= 3600
+    if enabled = m.jumpsEnabled then return
+    m.jumpsEnabled = enabled
+    if enabled
+        m.player.playbackActionButtons = [{text: "Last 15 min"}, {text: "+1 hour"}, {text: "-1 hour"}]
+    else
+        m.player.playbackActionButtons = []
+    end if
+end sub
+
+sub jumpReplay(event)
+    if not m.player.visible or not m.jumpsEnabled or m.player.state <> "paused" then return
+    position = m.player.position
+    if position = invalid then return
+    target = jumpTarget(event.getData(), position, m.player.duration)
+    if target <> invalid then m.player.seek = target
+end sub
+
 sub playerChanged()
     if not m.player.visible then return
-    if m.player.state = "finished"
+    if m.player.state = "playing"
+        updateJumps()
+    else if m.player.state = "finished"
         closeVideo()
     else if m.player.state = "error"
         print "Video error "; m.player.errorCode

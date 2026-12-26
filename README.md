@@ -4,6 +4,13 @@ Native BrightScript and SceneGraph prototype for [Space TV](https://github.com/s
 
 The home grid combines videos from the [shared v5 cache](https://www.sighmon.com/spacex-tv/x-cache.json) with Starship films, flights and talks. No API token is required. SpaceX's upcoming launch tiles and mission timings supply the countdown separately. The app refreshes every five minutes while browsing.
 
+## Build 2 playback checks
+
+- Open **Mechazilla catches Starship** and check that picture and sound start. For X clips the app prefers a matching 720p MP4 when available and retries the same clip via HLS on player error. This trades resolution for compatibility with players that struggle with high-level H.264.
+- Start **Flight 16**, let playback begin and press Play/Pause. Select **Last 15 min** on the pause screen to skip near the landing. On a 22-hour replay the target is 21:45:00. Pause again and try **-1 hour** and **+1 hour**. Use the standard arrows for fine adjustments.
+- These buttons use [Roku's Video pause controls](https://developer.roku.com/dev/docs/video) on supported players for replays at least one hour long. They should be absent on live broadcasts and short clips.
+- If a clip still fails or buttons are missing, record the Roku model, OS version, title and what happens on screen.
+
 ## Sideload from a Mac
 
 Run `make package` at the repository root. It creates and checks `dist/SpaceX-TV-Roku.zip` using zip and unzip. Keep the archive compressed.

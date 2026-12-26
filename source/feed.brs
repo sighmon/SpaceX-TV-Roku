@@ -11,6 +11,33 @@ function formatFor(url)
     return ""
 end function
 
+' Only switch renditions when the cache URL identifies the exact same media.
+' The X 4K and even some 1080p AVC files use Level 5 or higher.
+function clipSources(page, url)
+    result = {url: url, backup: ""}
+    if formatFor(url) <> "mp4" then return result
+    if page.includes = invalid or page.includes.media = invalid then return result
+    for each media in page.includes.media
+        if media.variants <> invalid
+            matched = false
+            hd = ""
+            adaptive = ""
+            for each variant in media.variants
+                candidate = https(variant.url)
+                if candidate = url then matched = true
+                if formatFor(candidate) = "hls" then adaptive = candidate
+                if formatFor(candidate) = "mp4" and instr(1, candidate, "/1280x720/") > 0 then hd = candidate
+            end for
+            if matched
+                if hd <> "" then result.url = hd
+                result.backup = adaptive
+                return result
+            end if
+        end if
+    end for
+    return result
+end function
+
 function cardsFrom(cache, now)
     live = []
     cards = []
@@ -41,7 +68,8 @@ function cardsFrom(cache, now)
                                 expiry.FromISO8601String(entry.expiresAt)
                                 if expiry.AsSeconds() > now then badge = "LIVE"
                             end if
-                            card = {title: title, badge: badge, image: https(entry.thumbnailURL), url: url, backup: ""}
+                            sources = clipSources(page, url)
+                            card = {title: title, badge: badge, image: https(entry.thumbnailURL), url: sources.url, backup: sources.backup}
                             if badge = "LIVE"
                                 live.push(card)
                             else
@@ -105,4 +133,18 @@ function nextLaunch(tiles, times, now)
         end if
     end for
     return best
+end function
+
+function jumpTarget(action, position, duration)
+    if duration < 3600 then return invalid
+    if action = 0 then return duration - 900
+    if action = 1
+        if position + 3600 >= duration then return duration - 1
+        return position + 3600
+    end if
+    if action = 2
+        if position < 3600 then return 0
+        return position - 3600
+    end if
+    return invalid
 end function

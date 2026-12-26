@@ -18,6 +18,23 @@ sub Main()
     card = cardsFrom(cache, 0)[0]
     if formatFor(card.url) <> "hls" or formatFor(card.backup) <> "mp4" then return
     if https("http://example.org") <> "" then return
+    uhd = "https://example.org/3840x2160/clip.mp4"
+    hd = "https://example.org/1280x720/clip.mp4"
+    adaptive = "https://example.org/clip.m3u8?v=1"
+    other = {variants:[{url:"https://example.org/1280x720/other.mp4"}]}
+    clip = {variants:[{url:hd},{url:adaptive},{url:uhd}]}
+    first.includes = {media:[other,clip]}
+    video.contentKind = "video"
+    video.streamURL = uhd
+    selected = cardsFrom(cache, 0)[0]
+    if selected.url <> hd or selected.backup <> adaptive then return
+    if clipSources(first, film.hdLink).url <> film.hdLink then return
+    if jumpTarget(0, 0, 79200) <> 78300 then return
+    if jumpTarget(1, 240, 79200) <> 3840 then return
+    if jumpTarget(2, 4000, 79200) <> 400 then return
+    if jumpTarget(2, 60, 79200) <> 0 then return
+    if jumpTarget(1, 78000, 79200) <> 79199 then return
+    if jumpTarget(0, 0, 100) <> invalid then return
     tiles = [{correlationId:"a", title:"A"}, {correlationId:"b", title:"B"}]
     times = {a:{PrimaryLaunchDate:{Seconds:50}}, b:{TZeroPaused:true,TZeroLaunchDate:{Seconds:25},PrimaryLaunchWindow:{Open:{Seconds:40}}}}
     if nextLaunch(tiles, times, 10).epoch <> 40 then return
