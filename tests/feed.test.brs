@@ -40,5 +40,25 @@ sub Main()
     if nextLaunch(tiles, times, 10).epoch <> 40 then return
     if nextLaunch(tiles, times, 45).title <> "A" then return
     if nextLaunch(tiles, times, 51).epoch <> 0 then return
+    photo = {media_key:"a", type:"photo", url:"https://example.org/a.jpg"}
+    second = {media_key:"b", type:"photo", url:"https://example.org/b.jpg"}
+    clip.media_key = "v"
+    clip.type = "video"
+    clip.preview_image_url = "https://example.org/preview.jpg"
+    mixed = {id:"10", text:"Test https://example.org gallery", attachments:{media_keys:["b","v","a"]}}
+    quoted = {id:"11", text:"Quoted", referenced_tweets:[{type:"quoted",id:"10"}]}
+    own = {id:"12", text:"Own", attachments:{media_keys:["a"]}, referenced_tweets:quoted.referenced_tweets}
+    photos = {id:"13", text:"Photos", attachments:{media_keys:["b","missing","a"]}}
+    page = {data:[mixed,quoted,own,photos], includes:{tweets:[mixed],media:[photo,second,clip]}}
+    result = cardsFrom({timeline:page}, 0)
+    if result.count() <> 4 then return
+    if result[0].caption <> "2 photos  ·  1 video" or result[0].title <> "Test gallery" then return
+    if result[0].icon <> "collection" or result[0].image <> second.url then return
+    if result[0].parts[1].url <> hd or result[0].parts[1].backup <> adaptive then return
+    if result[1].parts[2].image <> photo.url or result[1].pinned then return
+    if result[2].caption <> "1 photo" or result[2].parts.count() <> 1 then return
+    if result[3].caption <> "2 photos" or result[3].icon <> "photo" then return
+    if cardDate("2026-12-02T15:00:00Z", "") <> "Dec 2, 2026" then return
+    if cards[0].parts <> invalid or not cards[0].pinned then return
     print "Feed tests passed"
 end sub

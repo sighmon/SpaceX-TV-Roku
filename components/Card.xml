@@ -5,11 +5,19 @@
   </interface>
   <script type="text/brightscript" uri="pkg:/components/Card.brs"/>
   <children>
-    <Rectangle id="frame" width="364" height="248" color="0x222C39FF"/>
-    <Rectangle translation="[4,4]" width="356" height="240" color="0x131C29FF"/>
-    <Poster id="art" translation="[4,4]" width="356" height="198" loadWidth="356" loadHeight="198" loadDisplayMode="scaleToZoom"/>
-    <Rectangle id="tag" translation="[14,14]" height="28" color="0x071220EE"/>
-    <Label id="badge" translation="[24,14]" height="28" vertAlign="center" font="font:SmallBoldSystemFont"/>
-    <Label id="title" translation="[14,202]" width="336" height="42" vertAlign="center" font="font:SmallSystemFont"/>
+    <Group id="tile" scaleRotateCenter="[184,103.5]">
+      <Rectangle width="368" height="207" color="0x253144FF"/>
+      <Poster id="art" width="368" height="207" loadWidth="368" loadHeight="207" loadDisplayMode="scaleToZoom"/>
+      <Poster uri="pkg:/images/shade.png" width="368" height="207"/>
+      <Poster id="pin" translation="[324,12]" width="32" height="32" uri="pkg:/images/pin.png" visible="false"/>
+      <Group id="status" visible="false">
+        <Poster id="pill" height="28"/>
+        <Label id="badge" height="28" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont"/>
+      </Group>
+      <Label id="title" translation="[18,108]" width="332" height="58" wrap="true" numLines="2" vertAlign="bottom" font="font:SmallBoldSystemFont"/>
+      <Label id="caption" translation="[18,168]" width="290" height="24" color="0xD4DAE3FF" vertAlign="center" font="font:SmallSystemFont"/>
+      <Poster id="action" translation="[324,165]" width="26" height="26"/>
+      <Poster id="frame" width="368" height="207" uri="pkg:/images/focus.png" opacity="0"/>
+    </Group>
   </children>
 </component>

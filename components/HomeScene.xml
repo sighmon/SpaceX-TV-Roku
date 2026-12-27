@@ -5,11 +5,26 @@
     <Label text="SPACE TV" translation="[72,40]" font="font:LargeBoldSystemFont"/>
     <Label id="clock" translation="[340,44]" width="868" horizAlign="right" color="0x73D9FFFF"/>
     <Rectangle translation="[72,98]" width="1136" height="2" color="0x233344FF"/>
-    <MarkupGrid id="grid" translation="[72,122]" itemComponentName="Card" itemSize="[364,248]"
-      itemSpacing="[22,18]" numColumns="3" numRows="2" drawFocusFeedback="false"/>
+    <MarkupGrid id="grid" translation="[68,142]" itemComponentName="Card" itemSize="[368,207]"
+      itemSpacing="[20,26]" numColumns="3" numRows="2" drawFocusFeedback="false"/>
     <Label id="status" translation="[72,652]" width="1136" font="font:SmallSystemFont" color="0xB6C7DAFF"/>
     <Timer id="tick" duration="1" repeat="true"/>
     <Timer id="refresh" duration="300" repeat="true"/>
+    <Group id="viewer" visible="false">
+      <Rectangle width="1280" height="720" color="0x040609FF"/>
+      <Poster id="media" width="1280" height="720" loadWidth="1280" loadHeight="720" loadDisplayMode="scaleToFit"/>
+      <Group id="playIcon" translation="[600,320]">
+        <Rectangle width="80" height="80" color="0x00000099"/>
+        <Poster uri="pkg:/images/play.png" translation="[18,18]" width="44" height="44"/>
+      </Group>
+      <Group id="details">
+        <Rectangle translation="[0,592]" width="1280" height="128" color="0x040609DB"/>
+        <Label id="mediaTitle" translation="[68,610]" width="986" font="font:SmallBoldSystemFont"/>
+        <Label id="counter" translation="[1064,610]" width="148" horizAlign="right" font="font:SmallBoldSystemFont"/>
+        <Label id="controls" translation="[68,649]" width="1144" color="0xCFD8E4FF" font="font:SmallSystemFont"/>
+      </Group>
+      <Timer id="hideDetails" duration="4" repeat="false"/>
+    </Group>
     <Video id="player" width="1280" height="720" visible="false"/>
   </children>
 </component>

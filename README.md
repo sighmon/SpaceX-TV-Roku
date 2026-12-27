@@ -2,7 +2,18 @@
 
 Native BrightScript and SceneGraph prototype for [Space TV](https://github.com/sighmon/SpaceX-TV). The Android TV banner is reused for launch artwork.
 
-The home grid combines videos from the [shared v5 cache](https://www.sighmon.com/spacex-tv/x-cache.json) with Starship films, flights and talks. No API token is required. SpaceX's upcoming launch tiles and mission timings supply the countdown separately. The app refreshes every five minutes while browsing.
+The home grid combines videos, photos and collections from the [shared v5 cache](https://www.sighmon.com/spacex-tv/x-cache.json) with Starship films, flights and talks. No API token is required. SpaceX's upcoming launch tiles and mission timings supply the countdown separately. The app refreshes every five minutes while browsing.
+
+## Build 3 cards and galleries
+
+Cards use full-bleed 16:9 artwork with a shaded title, date or media count and an action icon. Pinned posts and live or upcoming webcasts show indicators at the top right. Use the D-pad to check the rounded white focus outline and slight zoom on the first and last rows.
+
+- Press **OK** to open a photo or collection. **Left** and **Right** cycle through attachments in post order.
+- On photos, **OK** toggles the caption and counter. They hide automatically after four seconds.
+- On video previews, **OK** or **Play** starts playback. **Back** returns to that preview. Press **Back** again to return to the grid.
+- Test a single photo, a five-photo gallery and a multi-video post. Check the first and last items, portrait images, and returning from a video.
+
+The PNG overlays are included in the ZIP. To regenerate them after design changes, run `sh scripts/card-assets.sh` with ImageMagick 7.
 
 ## Build 2 playback checks
 
@@ -24,7 +35,7 @@ See [Roku's installer guide](https://developer.roku.com/dev/docs/developer-setup
 
 ## First device test
 
-- Confirm thumbnails appear, the blue focus border moves across rows with the D-pad and the countdown ticks when a future launch is available.
+- Confirm thumbnails appear, the white focus border moves across rows with the D-pad and the countdown ticks when a future launch is available.
 - Press OK on an X replay, an MP4 clip and a Starship film. Check picture, audio, pause, seek and Back. Back should restore focus to the same card.
 - During a webcast, check LIVE and compare playback latency to the source. An UPCOMING card should display a message until a stream is available.
 - Press * to refresh. Check recovery after a network interruption. Back from the grid exits.
@@ -43,4 +54,4 @@ The compiler and interpreter check the project and exercise feed parsing, dedupl
 
 ## Prototype limits
 
-Broadcast availability follows the shared cache. An expired live flag loses its badge and the URL may still be stale. There is no direct X resolver. Starship videos try HLS first and retry MP4 on playback error when available. Galleries, collections, filters, personal tokens and YouTube handoff are outside this first build.
+Broadcast availability follows the shared cache. An expired live flag loses its badge and the URL may still be stale. There is no direct X resolver. Starship videos try HLS first and retry MP4 on playback error when available. Filters, personal tokens and YouTube handoff are outside this build.
