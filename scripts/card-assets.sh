@@ -1,13 +1,10 @@
 #!/bin/sh
-# Run from the repository root with ImageMagick 7. The outer pixels match
-# HomeScene's background so the same overlay rounds any poster on Roku.
+# Run from the repository root with ImageMagick 7. Match the MarkupGrid itemSize.
 set -eu
 mkdir -p images
 magick -size 368x207 gradient:'#00000012-#000000ed' -channel A -evaluate Pow 0.95 +channel \
-    -fill none -stroke '#080C13' -strokewidth 44 -draw 'roundrectangle -22,-22 389,228 42,42' \
-    -stroke '#ffffff26' -strokewidth 1 -draw 'roundrectangle 0,0 367,206 20,20' -strip PNG32:images/shade.png
-magick -size 368x207 xc:none -fill none -stroke white -strokewidth 4 \
-    -draw 'roundrectangle 2,2 365,204 18,18' -strip PNG32:images/focus.png
+    -strip PNG32:images/shade.png
+magick -size 368x207 xc:white -alpha on -channel A -region 358x197+5+5 -evaluate set 0 +region +channel -strip PNG32:images/focus.png
 magick -size 60x28 xc:none \
     -fill '#CA1835' -draw 'roundrectangle 0,0 59,27 14,14' -strip PNG32:images/live.png
 magick -size 112x28 xc:none -fill '#D5D8DD' -draw 'roundrectangle 0,0 111,27 14,14' -strip PNG32:images/upcoming.png

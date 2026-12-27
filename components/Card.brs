@@ -32,10 +32,3 @@ sub renderCard()
     badge.width = w
     badge.text = state
 end sub
-
-sub highlight()
-    amount = m.top.focusPercent
-    zoom = 1 + amount * 0.035
-    m.top.findNode("tile").scale = [zoom, zoom]
-    m.top.findNode("frame").opacity = amount
-end sub

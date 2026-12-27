@@ -4,9 +4,9 @@ Native BrightScript and SceneGraph prototype for [Space TV](https://github.com/s
 
 The home grid combines videos, photos and collections from the [shared v5 cache](https://www.sighmon.com/spacex-tv/x-cache.json) with Starship films, flights and talks. No API token is required. SpaceX's upcoming launch tiles and mission timings supply the countdown separately. The app refreshes every five minutes while browsing.
 
-## Build 3 cards and galleries
+## Build 4 cards and galleries
 
-Cards use full-bleed 16:9 artwork with a shaded title, date or media count and an action icon. Pinned posts and live or upcoming webcasts show indicators at the top right. Use the D-pad to check the rounded white focus outline and slight zoom on the first and last rows.
+Cards use full-bleed 16:9 artwork with a shaded title, date or media count and an action icon. Pinned posts and live or upcoming webcasts show indicators at the top right. Use the D-pad to check that the white outline follows the selected card on every row, including after scrolling. Roku draws the outline over the square corners without scaling the card.
 
 - Press **OK** to open a photo or collection. **Left** and **Right** cycle through attachments in post order.
 - On photos, **OK** toggles the caption and counter. They hide automatically after four seconds.

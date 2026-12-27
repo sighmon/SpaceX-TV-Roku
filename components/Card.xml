@@ -1,23 +1,19 @@
 <component name="Card" extends="Group">
   <interface>
     <field id="itemContent" type="node" onChange="renderCard"/>
-    <field id="focusPercent" type="float" onChange="highlight"/>
   </interface>
   <script type="text/brightscript" uri="pkg:/components/Card.brs"/>
   <children>
-    <Group id="tile" scaleRotateCenter="[184,103.5]">
-      <Rectangle width="368" height="207" color="0x253144FF"/>
-      <Poster id="art" width="368" height="207" loadWidth="368" loadHeight="207" loadDisplayMode="scaleToZoom"/>
-      <Poster uri="pkg:/images/shade.png" width="368" height="207"/>
-      <Poster id="pin" translation="[324,12]" width="32" height="32" uri="pkg:/images/pin.png" visible="false"/>
-      <Group id="status" visible="false">
-        <Poster id="pill" height="28"/>
-        <Label id="badge" height="28" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont"/>
-      </Group>
-      <Label id="title" translation="[18,108]" width="332" height="58" wrap="true" numLines="2" vertAlign="bottom" font="font:SmallBoldSystemFont"/>
-      <Label id="caption" translation="[18,168]" width="290" height="24" color="0xD4DAE3FF" vertAlign="center" font="font:SmallSystemFont"/>
-      <Poster id="action" translation="[324,165]" width="26" height="26"/>
-      <Poster id="frame" width="368" height="207" uri="pkg:/images/focus.png" opacity="0"/>
+    <Rectangle width="368" height="207" color="0x253144FF"/>
+    <Poster id="art" width="368" height="207" loadWidth="368" loadHeight="207" loadDisplayMode="scaleToZoom"/>
+    <Poster uri="pkg:/images/shade.png" width="368" height="207"/>
+    <Poster id="pin" translation="[324,12]" width="32" height="32" uri="pkg:/images/pin.png" visible="false"/>
+    <Group id="status" visible="false">
+      <Poster id="pill" height="28"/>
+      <Label id="badge" height="28" horizAlign="center" vertAlign="center" font="font:SmallBoldSystemFont"/>
     </Group>
+    <Label id="title" translation="[18,108]" width="332" height="58" wrap="true" numLines="2" vertAlign="bottom" font="font:SmallBoldSystemFont"/>
+    <Label id="caption" translation="[18,168]" width="290" height="24" color="0xD4DAE3FF" vertAlign="center" font="font:SmallSystemFont"/>
+    <Poster id="action" translation="[324,165]" width="26" height="26"/>
   </children>
 </component>
