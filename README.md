@@ -8,6 +8,10 @@ The home grid combines videos, photos and collections from the [shared v5 cache]
 
 ![Roku photo gallery showing Starship 43 approaching the launch tower](screenshots/space-tv-roku-2.png)
 
+## Build 5 replay remote check
+
+On a Roku Ultra, open a long replay and pause. Select **Last 15 min**, then pause again after playback resumes. Try **-1 hour** twice, then **+1 hour**. After each jump, check that Play/Pause and the arrows still work. Press Back during a jump and confirm the grid stays responsive after two seconds.
+
 ## Build 4 cards and galleries
 
 Cards use full-bleed 16:9 artwork with a shaded title, date or media count and an action icon. Pinned posts and live or upcoming webcasts show indicators at the top right. Use the D-pad to check that the white outline follows the selected card on every row, including after scrolling. Roku draws the outline over the square corners without scaling the card.

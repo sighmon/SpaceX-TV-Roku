@@ -14,6 +14,9 @@ sub init()
     m.media.observeField("loadStatus", "mediaChanged")
     m.grid.observeField("itemSelected", "selectCard")
     m.player.observeField("state", "playerChanged")
+    m.jumpPending = false
+    m.jumpTimer = m.top.findNode("jumpTimer")
+    m.jumpTimer.observeField("fire", "restoreJumpFocus")
     m.hasJumpButtons = m.player.hasField("playbackActionButtons") and m.player.hasField("playbackActionButtonSelected")
     if m.hasJumpButtons
         m.player.observeField("duration", "updateJumps")
@@ -171,6 +174,7 @@ function viewerKey(key)
 end function
 
 sub startVideo(url, isLive)
+    cancelJumpFocus()
     item = CreateObject("roSGNode", "ContentNode")
     item.title = m.title
     item.url = url
@@ -202,12 +206,33 @@ sub jumpReplay(event)
     position = m.player.position
     if position = invalid then return
     target = jumpTarget(event.getData(), position, m.player.duration)
-    if target <> invalid then m.player.seek = target
+    if target = invalid or m.jumpPending then return
+
+    ' The focused pause button disappears on auto-resume. Keep Back routed
+    ' to the scene until the player can accept remote input again.
+    m.jumpPending = true
+    m.top.setFocus(true)
+    m.jumpTimer.control = "start"
+    m.player.seek = target
+end sub
+
+sub cancelJumpFocus()
+    if m.jumpPending <> true then return
+    m.jumpPending = false
+    m.jumpTimer.control = "stop"
+end sub
+
+' The one-shot timer also covers seeks that never signal a state change.
+sub restoreJumpFocus()
+    if m.jumpPending <> true then return
+    cancelJumpFocus()
+    if m.player.visible then m.player.setFocus(true)
 end sub
 
 sub playerChanged()
     if not m.player.visible then return
     if m.player.state = "playing"
+        restoreJumpFocus()
         updateJumps()
     else if m.player.state = "finished"
         closeVideo()
@@ -229,6 +254,7 @@ sub playerChanged()
 end sub
 
 sub closeVideo()
+    cancelJumpFocus()
     m.player.visible = false
     m.player.control = "stop"
     if m.viewer.visible

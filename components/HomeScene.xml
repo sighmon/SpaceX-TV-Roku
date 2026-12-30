@@ -26,6 +26,7 @@
       </Group>
       <Timer id="hideDetails" duration="4" repeat="false"/>
     </Group>
+    <Timer id="jumpTimer" duration="1.5" repeat="false"/>
     <Video id="player" width="1280" height="720" visible="false"/>
   </children>
 </component>
